@@ -1,0 +1,98 @@
+﻿<Window x:Class="MongoDbSharpTest.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Jäsenrekisteri" Height="600" Width="1000">
+    <Grid Margin="10">
+        <TabControl>
+            <TabItem Header="Jäsenet">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" HorizontalAlignment="Left">
+                        <TextBlock Text="Etunimi:" Margin="5"/>
+                        <TextBox x:Name="txtEtunimi" Width="200" Height="25" Margin="5"/>
+
+                        <TextBlock Text="Sukunimi:" Margin="5"/>
+                        <TextBox x:Name="txtSukunimi" Width="200" Height="25" Margin="5"/>
+
+                        <TextBlock Text="Osoite:" Margin="5"/>
+                        <TextBox x:Name="txtOsoite" Width="200" Height="25" Margin="5"/>
+
+                        <TextBlock Text="Postinumero:" Margin="5"/>
+                        <TextBox x:Name="txtPostinumero" Width="200" Height="25" Margin="5"/>
+
+                        <TextBlock Text="Puhelin:" Margin="5"/>
+                        <TextBox x:Name="txtPuhelin" Width="200" Height="25" Margin="5"/>
+
+                        <TextBlock Text="Sähköposti:" Margin="5"/>
+                        <TextBox x:Name="txtSahkoposti" Width="200" Height="25" Margin="5"/>
+
+                        <TextBlock Text="Jäsenyyden alku (YYYY-MM-DD):" Margin="5"/>
+                        <TextBox x:Name="txtJasenyydenAlku" Width="200" Height="25" Margin="5"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="5">
+                            <Button x:Name="btnLisaa" Content="Lisää" Width="80" Margin="5" Click="btnLisaa_Click"/>
+                            <Button x:Name="btnPaivita" Content="Päivitä" Width="80" Margin="5" Click="btnPaivita_Click"/>
+                            <Button x:Name="btnPoista" Content="Poista" Width="80" Margin="5" Click="btnPoista_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <DataGrid x:Name="dgJasenet" Grid.Column="1" AutoGenerateColumns="True"
+                              Width="Auto" Height="450" Margin="10" SelectionMode="Single"
+                              SelectionChanged="dgJasenet_SelectionChanged"/>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Tapahtumat">
+                <Grid Margin="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="3*" />
+                        <ColumnDefinition Width="3*" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" HorizontalAlignment="Left">
+                        <TextBlock Text="Nimi:" Margin="5"/>
+                        <TextBox x:Name="txtNimi" Width="200" Height="25" Margin="5"/>
+
+                        <TextBlock Text="Päivämäärä:" Margin="5"/>
+                        <TextBox x:Name="txtPaivamaara" Width="200" Height="25" Margin="5"/>
+
+                        <TextBlock Text="Paikka:" Margin="5"/>
+                        <TextBox x:Name="txtPaikka" Width="200" Height="25" Margin="5"/>
+
+                        <StackPanel Orientation="Horizontal" Margin="5">
+                            <Button x:Name="btnLisaaTapahtuma" Content="Lisää" Width="80" Margin="5" Click="btnLisaaTapahtuma_Click"/>
+                            <Button x:Name="btnPoistaTapahtuma" Content="Poista" Width="80" Margin="5" Click="btnPoistaTapahtuma_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <DataGrid x:Name="dgTapahtumat" Grid.Column="1" AutoGenerateColumns="True"
+                              Width="Auto" Height="450" Margin="10" SelectionMode="Single"
+                              SelectionChanged="dgTapahtumat_SelectionChanged"/>
+
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Valitse jäsen ja lisää tapahtumaan:" FontWeight="Bold" Margin="5"/>
+                        <DataGrid x:Name="dgJasenetTapahtuma" AutoGenerateColumns="True"
+                                  Width="Auto" Height="380" Margin="5" SelectionMode="Single"/>
+                        <Button x:Name="btnIlmoittauduTapahtumasta" 
+                                Content="Ilmoita valittu jäsen tähän tapahtumaan" 
+                                Width="280" Height="30" Margin="5"
+                                Click="btnIlmoittaudu_Click"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem Header="Ilmoittautumiset">
+                <Grid Margin="10">
+                    <DataGrid x:Name="dgIlmoittautumiset" AutoGenerateColumns="True"
+                              Width="Auto" Height="450" Margin="10" SelectionMode="Single"/>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
+
